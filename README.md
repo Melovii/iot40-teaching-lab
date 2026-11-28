@@ -26,12 +26,12 @@ flowchart LR
 
 ## Modules
 
-| Module | Session | Topic | Slides | Code or design |
-| ------ | ------- | ----- | ------ | -------------- |
-| [01 The whole system](modules/01-the-whole-system/README.md) | 1 | Measure, decide, act. IoT stack, AI, Industry 4.0, the circuit | [PDF](modules/01-the-whole-system/01-the-whole-system-slides.pdf) | [Tinkercad sketch](hardware/tinkercad/README.md) |
-| [02 The board in KiCad](modules/02-the-board-in-kicad/README.md) | 2 | Schematic design, review, PCB layout rules, ERC and DRC | [PDF](modules/02-the-board-in-kicad/02-the-board-in-kicad-slides.pdf) | [Target schematic](hardware/kicad/README.md) |
-| [03 Circuit and firmware](modules/03-circuit-and-firmware/README.md) | 3 | ADC, filtering, calibration, INA219, fail-safe ESP32-S3 firmware | [PDF](modules/03-circuit-and-firmware/03-circuit-and-firmware-slides.pdf) | [Firmware](firmware/README.md) |
-| [04 End-to-end IoT](modules/04-end-to-end-iot/README.md) | 4 | MQTT, dashboard, anomaly detection, security | [PDF](modules/04-end-to-end-iot/04-end-to-end-iot-slides.pdf) | [Dashboard](dashboard/README.md), [models](models/README.md) |
+| Module                                                              | Session | Topic                                                            | Slides                                                                   | Code or design                                             |
+| ------------------------------------------------------------------- | ------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| [01 The whole system](modules/01-the-whole-system/README.md)         | 1       | Measure, decide, act. IoT stack, AI, Industry 4.0, the circuit   | [PDF](modules/01-the-whole-system/01-the-whole-system-slides.pdf)         | [Tinkercad sketch](hardware/tinkercad/README.md)            |
+| [02 The board in KiCad](modules/02-the-board-in-kicad/README.md)     | 2       | Schematic design, review, PCB layout rules, ERC and DRC          | [PDF](modules/02-the-board-in-kicad/02-the-board-in-kicad-slides.pdf)     | [KiCad schematic](hardware/kicad/README.md)                |
+| [03 Circuit and firmware](modules/03-circuit-and-firmware/README.md) | 3       | ADC, filtering, calibration, INA219, fail-safe ESP32-S3 firmware | [PDF](modules/03-circuit-and-firmware/03-circuit-and-firmware-slides.pdf) | [Firmware](firmware/README.md)                              |
+| [04 End-to-end IoT](modules/04-end-to-end-iot/README.md)             | 4       | MQTT, dashboard, anomaly detection, security                     | [PDF](modules/04-end-to-end-iot/04-end-to-end-iot-slides.pdf)             | [Dashboard](dashboard/README.md), [models](models/README.md) |
 
 Both courses use all four modules. The course weeks they cover are in [docs/course-map.md](docs/course-map.md).
 
@@ -62,7 +62,7 @@ python generate_synthetic_data.py && python evaluate.py
 ```
 modules/     one folder per module: README with lab and exercises, slides PDF
 docs/        course map, architecture, MQTT topics, safety and limits
-hardware/    Tinkercad sketch, target KiCad design
+hardware/    Tinkercad sketch, KiCad schematic
 firmware/    ESP32-S3 firmware (PlatformIO), unit tests
 dashboard/   Mosquitto configs and Node-RED flow
 models/      z-score and isolation forest, synthetic data, tests
@@ -74,15 +74,15 @@ ESP32-S3 development board, INA219 current and voltage sensor with a 0.1 ohm shu
 
 ## Status and results
 
-| Part | Status |
-| ---- | ------ |
-| Slides, labs, exercises for modules 01 to 04 | written |
-| Firmware | builds with `pio run`, 8 control-logic unit tests pass, not yet run on hardware |
-| Models | run and tested on synthetic data only |
-| Dashboard and broker config | written, not yet run end to end |
-| Tinkercad circuits | [divider](https://www.tinkercad.com/things/6fHcZoRe4Ya-resistive-voltage-divider) and [MOSFET motor control](https://www.tinkercad.com/things/7AkBIWZOshQ-mosfet-dc-motor-control) published. The Arduino sketch compiles, not yet run in Tinkercad |
-| KiCad project files | not yet added, the target design is described |
-| Bench measurements | none recorded |
+| Part                                         | Status                                                                                                                                                                                                                                            |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Slides, labs, exercises for modules 01 to 04 | written                                                                                                                                                                                                                                           |
+| Firmware                                     | builds with `pio run`, 8 control-logic unit tests pass, not yet run on hardware                                                                                                                                                                 |
+| Models                                       | run and tested on synthetic data only                                                                                                                                                                                                             |
+| Dashboard and broker config                  | written, not yet run end to end                                                                                                                                                                                                                   |
+| Tinkercad circuits                           | [divider](https://www.tinkercad.com/things/6fHcZoRe4Ya-resistive-voltage-divider) and [MOSFET motor control](https://www.tinkercad.com/things/7AkBIWZOshQ-mosfet-dc-motor-control) published. The Arduino sketch compiles, not yet run in Tinkercad |
+| KiCad schematic | [complete](hardware/kicad/README.md), 0 ERC errors in KiCad 10.0.1. PCB layout not done (module 02 exercise) |
+| Bench measurements                           | none recorded                                                                                                                                                                                                                                     |
 
 Anomaly-detection results so far come from a **simulation**, not from real equipment. On the synthetic test data (12 injected faults, 2.5 hours), the rolling z-score caught 8 of 12 faults with no false alarms, and the isolation forest caught 12 of 12 with 0.8 false alarms per hour. Details and the exact method: [models/README.md](models/README.md).
 

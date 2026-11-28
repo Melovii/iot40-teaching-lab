@@ -15,6 +15,8 @@ Third-party material used in the slides keeps its own license and belongs to its
 | Module 01, slide 6 | FANUC CRX-10iA/L cobot | FANUC, from [fanuc.eu](https://www.fanuc.eu/eu-en/application/arc-welding) |
 | Module 01, slide 6 | Car dashboard (connected vehicle) | Photo from [Pexels](https://www.pexels.com/tr-tr/fotograf/araba-otomobil-arac-ic-10029877/). Pexels photos are free to use under the Pexels license |
 
+The KiCad schematic embeds symbols and uses footprints from the official KiCad libraries, which are under CC BY-SA 4.0 with an exception that lets you use them in your own designs without share-alike. See the [KiCad library license](https://www.kicad.org/libraries/license/).
+
 Tools and software are used under their own licenses: KiCad, Tinkercad, PlatformIO, Mosquitto, Node-RED, scikit-learn.
 
 The repository's own code is MIT ([LICENSE](LICENSE)). Its slides, documentation and exercises are CC BY 4.0 ([LICENSE-CONTENT](LICENSE-CONTENT)).
