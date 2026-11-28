@@ -9,7 +9,28 @@ The same four modules serve two courses. This page shows both courses and how th
 | COM469 | Internet of Things (IoT) Principles | Tuesday |
 | COM473 | Internet of Things & Industry 4.0 | Thursday |
 
-The course details below are for COM473.
+## COM469 details
+
+| Item | Detail |
+| ---- | ------ |
+| Name | Internet of Things (IoT) Principles |
+| Code | COM469 |
+| Programme | Software Engineering (in English), Faculty of Engineering |
+| Hours | 3 + 0 per week |
+| Credit / ECTS | 3.0 / 4.0 |
+| Type | Elective |
+| Language | English |
+
+Source: a summary of the course description. Check it against the course page on the university site (ebs.aydin.edu.tr).
+
+### COM469 content
+
+The course introduces the fundamental concepts, architectures and infrastructure needed to design and implement IoT solutions.
+
+- Networking and infrastructure: fundamentals of modern networking, Network Functions Virtualization (NFV), positioning systems.
+- IoT core architecture: IoT components, system architectures, connectivity technologies.
+- Data and cloud systems: cloud computing platforms, Big Data management, data integration.
+- Protocols and security: core IoT communication protocols, wireless networking standards, cloud and IoT security.
 
 ## COM473 details
 
@@ -27,11 +48,11 @@ The course details below are for COM473.
 
 Source: the course description page on the university site (ebs.aydin.edu.tr).
 
-## Objectives
+## COM473 objectives
 
 Industry 4.0 is the transformation of industrial processes through sensors, communication and computational processing. The course covers Cyber Physical Systems, the Internet of Things, cloud computing, machine learning and data analytics as the drivers of that change, and the Industrial IoT (IIoT) as the application of IoT in industry.
 
-## Learning outcomes
+## COM473 learning outcomes
 
 1. Describe IoT systems, their architecture, characteristics and applications.
 2. Explain the implications of limitations in embedded devices on the design and operation of networking protocols of an IoT system.
