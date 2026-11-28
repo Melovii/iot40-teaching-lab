@@ -1,0 +1,4 @@
+# Access list: each device may only use its own topics.
+user node1
+topic write energy/node1/#
+topic read  energy/node1/cmd/#

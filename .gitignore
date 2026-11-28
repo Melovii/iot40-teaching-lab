@@ -21,6 +21,7 @@ build/
 # Secrets
 .env
 secrets.h
+!secrets.example.h
 credentials*
 
 # OS
@@ -30,3 +31,8 @@ Thumbs.db
 # Editors
 .vscode/
 .idea/
+
+# Broker secrets
+passwd
+*.crt
+*.key

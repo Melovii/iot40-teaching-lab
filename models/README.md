@@ -1,47 +1,58 @@
-# models
+# Models
 
-Anomaly detection on the load's voltage, current and power. Two detectors are compared on the same recorded runs.
+Anomaly detection on the load's voltage, current and power. Two detectors are compared on the same runs. Used in [module 04](../modules/04-end-to-end-iot/README.md).
+
+## Status
+
+All results here come from **synthetic data**: a seeded simulation, not measurements of real equipment. It lets you run the detectors and learn the metrics now. Real bench runs replace it later.
+
+## Quick start
+
+Python 3.10 or newer.
+
+```bash
+cd models
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python generate_synthetic_data.py   # writes data/synthetic-runs.csv
+python evaluate.py                  # prints the table, writes results/synthetic-results.md
+python -m unittest -v               # 5 tests
+```
 
 ## Workflow
 
-collect -> label -> train -> validate -> deploy -> monitor
+collect, label, train, validate, deploy, monitor.
 
-1. Collect: recorded runs of the load under normal operation, and runs with injected faults.
-2. Label: write down which stretches were normal and which had a fault, and when. Labels come from the run notes, not from the model.
+1. Collect: runs of the load under normal operation, and runs with injected faults.
+2. Label: write down which stretches were normal and which had a fault. Labels come from the run notes, not from the model.
 3. Train: fit on normal data only.
-4. Validate: test on held-out runs. Never test on the data used to fit.
-5. Deploy: rule on the board, model on the laptop.
-6. Monitor: normal drifts with temperature, ageing and supply, so check over time.
+4. Validate: test on runs that were not used to fit.
+5. Deploy: the rule on the board, the model on the laptop.
+6. Monitor: normal drifts with temperature, ageing and supply.
 
-## Windows and features
+## Detectors
 
-Readings are grouped into windows. Each window is summarised as mean, peak, spread and change of voltage, current and power. Window length is the same trade as the filter: short reacts fast but is jumpy, long is stable but slow.
+**Rolling z-score** ([zscore.py](zscore.py)): keeps the last 60 readings of power, scores each new one as z = (x - mean) / spread and alerts when |z| is above 3 for 3 readings in a row. Light enough for the ESP32-S3.
 
-## Detector 1: rolling z-score
+**Isolation forest** ([isolation_forest.py](isolation_forest.py)): windows of 10 readings are summarised as mean, spread, peak-to-peak and slope of volts, amps and watts. The forest is fitted on normal training windows only. A window is flagged when its score is below the 0.1 % quantile of the training scores. It looks at all three signals together, and it cannot say why something is abnormal.
 
-Keep the last N readings, compute mean and spread, score the new reading as z = (x - mean) / spread, and raise an alert when |z| exceeds a limit. Hysteresis clears the alert. Light enough to run on the ESP32-S3. The limit trades missed faults against false alarms and is tuned from the recorded data.
+## Data
 
-## Detector 2: isolation forest
+[data/synthetic-runs.csv](data/synthetic-runs.csv) (seed 42): 9 runs of 1800 s at 1 Hz. Runs 1 to 4 are normal and used for fitting. Runs 5 to 8 each hold three injected faults of 60 s (a resistor added in parallel, the load removed, a noise burst). Run 9 is normal. Columns: `run_id, split, t, volts, amps, watts, label, fault_type`.
 
-Learns what normal looks like from window features. Odd points are separated from the rest with few random cuts. It learns only from normal data and cannot say why something is abnormal. Runs on the laptop on the same recorded data as detector 1.
+## Results (synthetic)
 
-## Evaluation
+[results/synthetic-results.md](results/synthetic-results.md), 12 injected faults over 2.5 hours of test data:
 
-- Same recorded runs and same fault list for both detectors.
-- Fault types: TODO (for example resistor added in parallel, load removed).
-- Split between fitting and testing: TODO describe.
-- Metrics: TODO (missed faults, false alarms, delay from cause to alert).
-- Results table: TODO, only from measured runs.
+| Detector | Recall | Precision | False alarms / hour | Mean delay (s) |
+| -------- | ------ | --------- | ------------------- | -------------- |
+| Rolling z-score | 67% (8/12) | 100% (16/16) | 0.00 | 2.0 |
+| Isolation forest | 100% (12/12) | 93% (28/30) | 0.80 | 0.8 |
 
-If the learned model is not better than the z-score rule, that is reported as it is.
-
-## Files
-
-- data/ - TODO recorded runs
-- notebooks or scripts - TODO
+How the metrics are counted: a fault is caught if an alert overlaps it, or starts up to 10 s after it ends. An alert that overlaps no fault is a false alarm. Delay is the time from fault start to the first alert. These numbers describe the simulation, and the detectors were tuned by hand, not optimised.
 
 ## Limits
 
-- Faults are injected on a bench, not collected from real equipment.
+- Synthetic data: results do not carry over to real equipment.
+- Real faults will be injected on a bench, not collected from real machines.
 - Low-voltage DC readings say little about mains behaviour.
-- Small data: results may not carry over to other loads.

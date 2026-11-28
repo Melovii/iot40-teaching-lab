@@ -19,5 +19,7 @@
 - Faults were injected by us on a bench, not collected from real equipment.
 - Low-voltage DC readings say little about mains behaviour.
 - Small data: results may not carry over to other loads.
-- The board is designed and checked, not fabricated.
-- Clean ERC and DRC runs show the board matches the rules set, not that it works.
+- No board is fabricated. KiCad is taught as schematic and layout design only.
+- Clean ERC and DRC runs show a design matches the rules set, not that it works.
+- The firmware has been compiled and its control logic unit-tested on a computer. It has not been run on hardware yet, and no bench measurements are recorded.
+- The anomaly-detection results in this repository come from synthetic data.
