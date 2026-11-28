@@ -4,6 +4,8 @@ Open teaching material for two Internet of Things courses at Istanbul Aydin Univ
 
 The example that runs through the modules is a **machinery protection system**: it measures the voltage and current of a low-voltage DC load, publishes the readings over MQTT, flags abnormal behaviour with anomaly detection and switches the load off when a limit is exceeded.
 
+This is an upgrade of my earlier hardware project, a machinery protection system that was built and run on real hardware. The firmware, models and dashboard in this repository are written for teaching and have not been run on that hardware yet.
+
 ## Who this is for
 
 - Students of COM469 and COM473: follow the modules in order.
