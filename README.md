@@ -1,6 +1,6 @@
 # IoT 4.0 course
 
-Open teaching material for two Internet of Things courses at Istanbul Aydin University: **COM469 Internet of Things (IoT) Principles** and **COM473 Internet of Things & Industry 4.0**. It is organised in four modules. Each module has slides, a step-by-step lab, graded exercises and working parts (circuits, firmware, dashboard, models) that students can read, run and reuse.
+Open teaching material for two Internet of Things courses at Istanbul Aydin University: **COM469 Internet of Things (IoT) Principles** and **COM473 Internet of Things & Industry 4.0**. It is organised in four modules. Each module has slides, a step-by-step lab, graded exercises with answer keys and working parts (circuits, firmware, dashboard, models) that students can read, run and reuse.
 
 The example that runs through the modules is a **machinery protection system**: it measures the voltage and current of a low-voltage DC load, publishes the readings over MQTT, flags abnormal behaviour with anomaly detection and switches the load off when a limit is exceeded.
 
@@ -60,7 +60,9 @@ python generate_synthetic_data.py && python evaluate.py
 ## Repository structure
 
 ```
-modules/     one folder per module: README with lab and exercises, slides PDF
+modules/     one folder per module: README with lab, slides PDF
+exercises/   graded exercises and checkpoint questions, one sheet per module
+solutions/   answer keys for the exercises (kept apart, so they can be withheld)
 docs/        course map, architecture, MQTT topics, safety and limits
 hardware/    Tinkercad sketch, KiCad schematic
 firmware/    ESP32-S3 firmware (PlatformIO), unit tests
