@@ -38,9 +38,9 @@ Both courses use all four modules. The course weeks they cover are in [docs/cour
 Build the firmware and run its tests (about 5 minutes the first time, no board needed):
 
 ```bash
-git clone <this repository>
+git clone https://github.com/Melovii/iot40-teaching-lab.git
 pip install platformio
-cd iot40-course/firmware
+cd iot40-teaching-lab/firmware
 pio test -e native
 cp include/secrets.example.h include/secrets.h
 pio run -e esp32-s3
